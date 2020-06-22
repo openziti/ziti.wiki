@@ -1,1 +1,1 @@
-Welcome to the ziti wiki!
+* [Documentation](https://openziti.github.io/)
