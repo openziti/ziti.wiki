@@ -50,12 +50,14 @@ For each policy from A <-> B, ensure we have at least
 * 250 Edge Router Policies
 * 100 Service Edge Router Policies
 
-## Deployments
+# Deployments
 We should test with a variety of instance types, from t2 on up. Until we start testing, it will be hard to say what is needed. For high bandwidth applications you often need bigger instance types, even if the CPU and memory aren't required.
+
+The controller should require smaller instances than the router, at least in terms of network use.
 
 We shouldn't need to test deployment variations, such as tunneler vs SDK enabled application for all scenarios. We can pick one or two scenarios in order to find out if there are noticeable differences.
 
-## Traffic
+# Traffic
 There are some different traffic types we should test:
 
 1. IPerf, for sustained throughput testing. This can be done with various degrees of parallelism. 
