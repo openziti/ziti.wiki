@@ -87,6 +87,9 @@ Refresh Session:     | Refresh Session:      | Refresh Session:     | Refresh Se
     95th : 0ms       | 	95th : 0ms           | 	95th : 0ms          | 	95th : 0ms
 ```
 
+## Follow Up Work
+Will likely denormalize models and improve lookups to allow permission checks to be O(1). That should keep session create time low, regardless of number of services/identities and let service list time be linear with number of services.
+
 # Deployments
 We should test with a variety of instance types, from t2 on up. Until we start testing, it will be hard to say what is needed. For high bandwidth applications you often need bigger instance types, even if the CPU and memory aren't required.
 
