@@ -11,11 +11,13 @@ Characterization scenarios will be done across three axis.
     * This includes the number of concurrent concurrent sessions, the amount of data sent and the number of iterations. 
 
 # Models
-## Baseline
-* 1 service
-* 1 identity
-* 1 edge router
-* 1 of each policy
+
+|Model     | Services | Identities | Edge Routers | Service Policies | Edge Router Policies | Service Edge Router Policies |
+|----------|----------|------------|--------------|------------------|----------------------|------------------------------|
+| Baseline | 1        | 1          | 1            | 1                | 1                    | 1                            |
+| Small    | 20       | 100        | 10           | 10               | 10                   | 10                           |
+| Medium   | 100      | 5,000      | 100          | 50               | 50                   | 10                           |
+| Large    | 200      | 100,000    | 500          | 250              | 250                  | 100                          |
 
 For models with multiple edge routers, do we need to set the runtime up so only one is active, for consistency in test results (and also keeping testing costs down?)
 
@@ -25,30 +27,6 @@ For each policy from A <-> B, ensure we have at least
 1. an A with all policies 
 1. a B with all policies 
 1. Ensure that the A and B we test with are worst case: have access to maximum entities on both sides and are lexically sorted last to expose slowdowns in scans
-
-## Small
-* 20 services
-* 100 identities 
-* 10 edge routers
-* 10 Service Policies
-* 10 Edge Router Policies
-* 10 Service Edge Router Policies
-
-## Medium
-* 100 services
-* 5,000 identities
-* 100 edge routers
-* 50 Service Policies
-* 50 Edge Router Policies
-* 10 Service Edge Router Policies
-
-## Large
-* 200 services
-* 100,000 identities
-* 500 edge routers
-* 250 Service Policies
-* 250 Edge Router Policies
-* 100 Service Edge Router Policies
 
 # Pure Model Tests
 We can test the model in isolation outside the context of a full deployment/throughput/scale testing to ensure that the queries we need to do for the SDK will scale well. Ideally permission checks would O(1) so that the only non-constant would be service look-ups (since as a user has more services, that will naturally take more time). 
