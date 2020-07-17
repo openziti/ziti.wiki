@@ -65,8 +65,38 @@ Refresh Session:     | Refresh Session:      | Refresh Session:     | Refresh Se
     95th : 0ms       | 	95th : 0ms           | 	95th : 0ms          | 	95th : 0ms
 ```
 
-## Follow Up Work
-Will likely denormalize models and improve lookups to allow permission checks to be O(1). That should keep session create time low, regardless of number of services/identities and let service list time be linear with number of services.
+## Model Performance Improvements
+After denormalizing policy data and adding some query optimizations, results are much improved.
+
+```
+baseline               small                 medium                 large
+========================================================================================
+Create API Session:    Create API Session:   Create API Session:    Create API Session:
+    Min  : 5ms             Min  : 6ms             Min  : 7ms            Min  : 16ms
+    Max  : 29ms            Max  : 66ms            Max  : 73ms           Max  : 80ms
+    Mean : 17.16ms         Mean : 18.69ms         Mean : 20.52ms        Mean : 29ms
+    95th : 25ms            95th : 33ms            95th : 31.54ms        95th : 49.85ms
+Refresh API Session:   Refresh API Session:  Refresh API Session:   Refresh API Session:
+    Min  : 0ms             Min  : 0ms             Min  : 0ms            Min  : 0ms
+    Max  : 0ms             Max  : 0ms             Max  : 0ms            Max  : 0ms
+    Mean : 0ms             Mean : 0ms             Mean : 0ms            Mean : 0ms
+    95th : 0ms             95th : 0ms             95th : 0ms            95th : 0ms
+Get Services:          Get Services:         Get Services:          Get Services:
+    Min  : 5ms             Min  : 12ms            Min  : 10ms           Min  : 48ms
+    Max  : 25ms            Max  : 37ms            Max  : 63ms           Max  : 132ms
+    Mean : 9.28ms          Mean : 23.02ms         Mean : 29.95ms        Mean : 73.9ms
+    95th : 19ms            95th : 32.94ms         95th : 44ms           95th : 108.84ms
+Create Session:        Create Session:       Create Session:        Create Session:
+    Min  : 6ms             Min  : 7ms             Min  : 8ms            Min  : 14ms
+    Max  : 23ms            Max  : 35ms            Max  : 41ms           Max  : 60ms
+    Mean : 12.42ms         Mean : 12.86ms         Mean : 14.36ms        Mean : 29.4375ms
+    95th : 22ms            95th : 25ms            95th : 28.19ms        95th : 52.55ms
+Refresh Session:       Refresh Session:      Refresh Session:       Refresh Session:
+    Min  : 0ms             Min  : 0ms             Min  : 0ms            Min  : 0ms
+    Max  : 0ms             Max  : 0ms             Max  : 0ms            Max  : 0ms
+    Mean : 0ms             Mean : 0ms             Mean : 0ms            Mean : 0ms
+    95th : 0ms             95th : 0ms             95th : 0ms            95th : 0ms
+```
 
 # Deployments
 We should test with a variety of instance types, from t2 on up. Until we start testing, it will be hard to say what is needed. For high bandwidth applications you often need bigger instance types, even if the CPU and memory aren't required.
