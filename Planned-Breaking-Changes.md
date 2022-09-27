@@ -8,7 +8,7 @@ Currently the SDK uses a subset of the Edge management REST API. It would be mor
 
 This change may require some configuration or code changes to deal with two separate endpoints. 
 
-## Moving Fabric Management API to REST (Mostly Complete)
+## Moving Fabric Management API to REST (Complete)
 Currently the fabric uses the channel framework to implement its management API. The Edge uses REST. Ideally the fabric and the edge would use the same API so that clients could work with fabric and edge in the same fashion. To accomplish this, the following is planned:
 
 1. The fabric will be moving to a REST based management API
