@@ -89,6 +89,8 @@ Each router also has an associated cost.
 
 When ziti is picking a path, it calculates the full path cost which is the cost of the routers, links and terminators in the path. 
 
+## Circuits
+
 You can also see the current circuits.
 
 ```
