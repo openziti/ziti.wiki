@@ -18,7 +18,10 @@ Often problems can be seen by looking at what the program is doing internally. T
     1. This will emit the stack and leave the program running
     1. You may need to use `sudo`, as it must be run as the same user, or root as the target application
     1. Only works with OpenZiti applications
-2. `kill -3 <pid>` 
+1. `ziti fabric inspect stackdump <app regex>`
+    1. Requests stackdump via the controller you're currently logged into.
+    1. `ziti fabric inspect stackdump '*' -f` will get stackdumps from all connected controllers and routers and store them one per file
+1. `kill -3 <pid>` 
     1. This will terminate the application and have it emit the stack to stdout before it terminates.
     1. Works on any Go application
 
